@@ -1,1 +1,62 @@
-# TODO: Copy content for templates/users/user_detail.html from artifact
+{% extends 'base.html' %}
+
+{% block title %}{{ profile.name }} - Python Sandbox{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-500 to-purple-600 px-6 py-12">
+            <div class="flex items-center">
+                <div class="bg-white rounded-full p-4">
+                    <svg class="h-16 w-16 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                </div>
+                <div class="ml-6 text-white">
+                    <h1 class="text-3xl font-bold">{{ profile.name }}</h1>
+                    <p class="text-indigo-100 mt-1">@{{ profile.user.username }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="px-6 py-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500 mb-1">Email</h3>
+                    <p class="text-lg text-gray-900">{{ profile.user.email }}</p>
+                </div>
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500 mb-1">Age</h3>
+                    <p class="text-lg text-gray-900">{{ profile.age }} years old</p>
+                </div>
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500 mb-1">Member Since</h3>
+                    <p class="text-lg text-gray-900">{{ profile.created_at|date:"F j, Y" }}</p>
+                </div>
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500 mb-1">Status</h3>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                        {% if profile.user.is_staff %}Staff{% else %}Active{% endif %}
+                    </span>
+                </div>
+            </div>
+
+            <div class="mt-8 flex gap-4">
+                <a href="{% url 'user-list' %}" class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-2 rounded-md font-medium">
+                    ← Back to Users
+                </a>
+                {% if user.is_staff or user == profile.user %}
+                <a href="{% url 'user-update' profile.pk %}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-md font-medium">
+                    Edit Profile
+                </a>
+                {% endif %}
+                {% if user.is_staff and user != profile.user %}
+                <a href="{% url 'user-delete' profile.pk %}" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-md font-medium">
+                    Delete User
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

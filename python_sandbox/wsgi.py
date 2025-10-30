@@ -1,1 +1,9 @@
-# TODO: Copy content for python_sandbox/wsgi.py from artifact
+"""
+WSGI config for python_sandbox project.
+"""
+import os
+from django.core.wsgi import get_wsgi_application
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'python_sandbox.settings.production')
+
+application = get_wsgi_application()
